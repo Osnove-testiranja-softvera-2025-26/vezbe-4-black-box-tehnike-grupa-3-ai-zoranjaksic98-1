@@ -1,0 +1,31 @@
+# Transkript konverzacije - Osnove testiranja softvera
+**Tema:** Klase ekvivalencije (Equivalence Partitioning)
+**Datum:** 8. april 2026.
+
+---
+
+## [Korisnik] - Prompt (Specifičan zadatak)
+**Context:** Radim na klasama ekvivalnecije iz predmeta Osnove testiranja softvera. Primer: Kompanija za prodaju IT opreme putem poste naplacuje postarinu i pakovanje: a) 195 za sve porudzbine vrednosti do 1500, b) 295 za sve porudzbine vrednosti preko 1500, a do 5000, c) za porudzbine vrednosti preko 5000 postarina i pakovanje se ne naplacuje.
+**Objective:** Generiši mi 3 validne klase ekvivalncije i 3 nevalidne klase ekvivalencije.
+**Style:** Koristi uobicajnu terminologiju koja se koristi za to.
+**Tone:** Budi rigorozan i traži logičke propuste.
+**Audience:** Za moju laboratorijsku vežbu na fakultetu.
+**Response:** Izlaz treba da bude Markdown tabela sa kolonama Ulaz, njihove predstavnike i ocekivane izlaze.
+
+---
+
+## [Gemini] - Odgovor
+U tvojoj specifikaciji postoji klasičan logički problem "uključivosti" na granici 1500.
+
+### Klase ekvivalencije: Obračun poštarine i pakovanja
+
+| Tip klase | Opis klase (Ulazni uslov) | Predstavnik (Test podatak) | Očekivani izlaz (Poštarina) |
+| :--- | :--- | :--- | :--- |
+| **Validna** | Porudžbina male vrednosti ($0 < x \le 1500$) | `750` | `195` |
+| **Validna** | Porudžbina srednje vrednosti ($1500 < x \le 5000$) | `3200` | `295` |
+| **Validna** | Porudžbina visoke vrednosti ($x > 5000$) | `6500` | `0` (Besplatna dostava) |
+| **Nevalidna** | Nulta vrednost porudžbine ($x = 0$) | `0` | Poruka o grešci (Prazna korpa) |
+| **Nevalidna** | Negativna vrednost ($x < 0$) | `-500` | Poruka o grešci (Nedozvoljen unos) |
+| **Nevalidna** | Ne-numerički unos (Data Type) | `hiljadu` | Poruka o grešci (Greška formata) |
+
+**Rigorozna napomena:** Skrećem pažnju na dvosmislenost "do 1500" i "preko 1500". Ako je vrednost tačno 1500.00, specifikacija mora jasno definisati kom opsegu pripada kako bi se izbegli logički propusti u implementaciji.
